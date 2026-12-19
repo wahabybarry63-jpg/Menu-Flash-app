@@ -1,0 +1,13 @@
+{
+  "name": "Menu Flash",
+  "short_name": "Menu Flash",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f1faee",
+  "theme_color": "#1d3557",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
