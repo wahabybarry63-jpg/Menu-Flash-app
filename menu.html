@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu</title>
+<link rel="stylesheet" href="/menu.css">
+</head>
+<body>
+<header class="header"><h1 id="h-name">Menu</h1><p id="h-tag"></p></header>
+<nav id="cats" class="categories"></nav>
+<main id="menu"><p class="info">Chargement…</p></main>
+<div id="bar" class="cart-bar hidden">
+<div><span id="count">0 article</span> · <span id="total"></span></div>
+<button id="open" class="btn-primary">Voir le panier</button>
+</div>
+<div id="modal" class="modal hidden">
+<div class="modal-content">
+<button id="close" class="close" aria-label="Fermer">×</button>
+<h2>Votre commande</h2>
+<div id="lines"></div>
+<p class="sum">Total : <span id="mtotal"></span></p>
+<label for="who">Votre nom ou numéro de table (facultatif)</label>
+<input id="who" maxlength="60">
+<button id="send" class="btn-wa">Commander par WhatsApp</button>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.46.0/dist/umd/supabase.js"></script>
+<script src="/mf-config.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
