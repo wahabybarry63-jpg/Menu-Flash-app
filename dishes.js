@@ -1,4 +1,3 @@
-const money = (n) => Number(n).toFixed(2).replace(".", ",") + " €";
 let cats = [];
 let dishCount = 0;
 
