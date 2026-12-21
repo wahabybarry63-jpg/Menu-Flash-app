@@ -1,0 +1,6 @@
+#resto .card{margin-top:16px}
+h3.cat{margin:16px 0 6px;color:var(--primary)}
+.dish{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.small{font-size:.85rem;color:#555}
+.price{color:var(--primary);font-weight:700}
+.btn-del{border:0;background:none;color:var(--primary);font-size:.85rem;cursor:pointer}
