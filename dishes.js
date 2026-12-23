@@ -3,24 +3,39 @@ let dishCount = 0;
 
 function dishRow(x) {
   const row = el("div", "dish");
+  const left = el("div");
+  left.style.cssText = "display:flex;gap:10px;align-items:flex-start;flex:1";
+  if (x.image_url) {
+    const img = el("img");
+    img.src = x.image_url;
+    img.alt = x.name;
+    img.loading = "lazy";
+    img.style.cssText = "width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none";
+    left.append(img);
+  }
   const info = el("div");
   info.append(el("strong", "", x.name), el("span", "price", " " + money(x.price)));
   if (x.description) info.append(el("p", "small", x.description));
+  left.append(info);
   const del = el("button", "btn-del", "Supprimer");
   del.type = "button";
   del.onclick = async () => {
     if (!confirm("Supprimer ce plat ?")) return;
     await sb.from("dishes").delete().eq("id", x.id);
+    if (x.image_url) {
+      const p = x.image_url.split("/dish-photos/")[1];
+      if (p) await sb.storage.from("dish-photos").remove([p]);
+    }
     loadDishes();
   };
-  row.append(info, del);
+  row.append(left, del);
   return row;
 }
 
 async function loadDishes() {
   if (!resto) return;
   const c = await sb.from("categories").select("id,name").eq("restaurant_id", resto.id).order("position");
-  const d = await sb.from("dishes").select("id,name,description,price,category_id").eq("restaurant_id", resto.id).order("position");
+  const d = await sb.from("dishes").select("id,name,description,price,category_id,image_url").eq("restaurant_id", resto.id).order("position");
   cats = c.data || [];
   const dishes = d.data || [];
   dishCount = dishes.length;
@@ -36,27 +51,9 @@ async function loadDishes() {
   });
 }
 
-$("dish-form").onsubmit = async (e) => {
-  e.preventDefault();
-  $("d-msg").textContent = "";
-  const catName = $("d-cat").value.trim();
-  let cat = cats.find((c) => c.name.toLowerCase() === catName.toLowerCase());
-  if (!cat) {
-    const r = await sb.from("categories").insert({ restaurant_id: resto.id, name: catName, position: cats.length }).select().single();
-    if (r.error) { $("d-msg").textContent = "Erreur : " + r.error.message; return; }
-    cat = r.data;
-  }
-  const r2 = await sb.from("dishes").insert({
-    restaurant_id: resto.id,
-    category_id: cat.id,
-    name: $("d-name").value.trim(),
-    description: $("d-desc").value.trim() || null,
-    price: parseFloat($("d-price").value),
-    position: dishCount
-  });
-  if (r2.error) { $("d-msg").textContent = "Erreur : " + r2.error.message; return; }
-  $("d-name").value = "";
-  $("d-desc").value = "";
-  $("d-price").value = "";
-  loadDishes();
-};
+["/photo.js", "/dishform.js"].forEach((src) => {
+  const s = document.createElement("script");
+  s.src = src;
+  s.async = false;
+  document.body.append(s);
+});
