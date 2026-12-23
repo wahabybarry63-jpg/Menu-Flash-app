@@ -51,7 +51,7 @@ async function loadDishes() {
   });
 }
 
-["/photo.js", "/dishform.js"].forEach((src) => {
+["/photo.js", "/dishform.js", "/share.js"].forEach((src) => {
   const s = document.createElement("script");
   s.src = src;
   s.async = false;
